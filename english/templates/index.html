@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語学習アプリ / English Learning App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="app-title">英語学習アプリ</h1>
+            <div class="language-switch">
+                <button onclick="switchLanguage('ja')" id="btn-ja" class="active">日本語</button>
+                <button onclick="switchLanguage('en')" id="btn-en">English</button>
+            </div>
+        </header>
+
+        <nav class="menu">
+            <button onclick="showSection('word-list', 'word')" class="menu-btn active" id="menu-word-list">単語リスト</button>
+            <button onclick="showSection('phrase-list', 'phrase')" class="menu-btn" id="menu-phrase-list">例文リスト</button>
+            <button onclick="showSection('flashcard')" class="menu-btn" id="menu-flashcard">フラッシュカード</button>
+            <button onclick="showSection('quiz')" class="menu-btn" id="menu-quiz">クイズ</button>
+        </nav>
+
+        <!-- 単語リストセクション -->
+        <section id="word-list-section" class="content-section">
+            <h2 id="section-title-words">単語リスト</h2>
+            <div id="words-container"></div>
+        </section>
+
+        <!-- 例文リストセクション -->
+        <section id="phrase-list-section" class="content-section" style="display:none;">
+            <h2 id="section-title-phrases">例文リスト</h2>
+            <div id="phrases-container"></div>
+        </section>
+
+        <!-- フラッシュカードセクション -->
+        <section id="flashcard-section" class="content-section" style="display:none;">
+            <h2 id="section-title-flashcard">フラッシュカード</h2>
+            <div class="flashcard-type-switch">
+                <button onclick="switchCardType('word')" id="card-type-word" class="card-type-btn active">単語</button>
+                <button onclick="switchCardType('phrase')" id="card-type-phrase" class="card-type-btn">例文</button>
+            </div>
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                <div class="card-content">
+                    <div id="card-front" class="card-face">
+                        <p id="card-english">apple</p>
+                    </div>
+                    <div id="card-back" class="card-face" style="display:none;">
+                        <p id="card-japanese">りんご</p>
+                        <p id="card-example" class="example"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-controls">
+                <button onclick="previousCard()" id="btn-prev">← 前へ</button>
+                <button onclick="nextCard()" id="btn-next">次へ →</button>
+            </div>
+            <p class="click-hint" id="click-hint">クリックでカードをめくります</p>
+        </section>
+
+        <!-- クイズセクション -->
+        <section id="quiz-section" class="content-section" style="display:none;">
+            <h2 id="section-title-quiz">クイズ</h2>
+            <div class="quiz-container">
+                <div class="quiz-content">
+                    <h3 id="quiz-question">Question</h3>
+                    <p id="quiz-example" class="example"></p>
+                    <div id="quiz-choices"></div>
+                    <div id="quiz-result"></div>
+                </div>
+                <div class="quiz-controls">
+                    <button onclick="loadQuiz()" id="btn-next-quiz">次の問題</button>
+                    <div id="quiz-score">正解: <span id="score">0</span> / <span id="total">0</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
